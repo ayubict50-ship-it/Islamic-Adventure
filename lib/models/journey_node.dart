@@ -1,31 +1,28 @@
 class JourneyChoice {
-  final String id;
   final String text;
   final int noorDelta;
   final int sinDelta;
+  final String outcomeText;
   final bool isShirk;
   final bool allowTawbah;
-  final String outcomeText;
 
   const JourneyChoice({
-    required this.id,
     required this.text,
     required this.noorDelta,
     required this.sinDelta,
-    required this.isShirk,
-    required this.allowTawbah,
     required this.outcomeText,
+    this.isShirk = false,
+    this.allowTawbah = false,
   });
 
   factory JourneyChoice.fromJson(Map<String, dynamic> json) {
     return JourneyChoice(
-      id: (json['id'] ?? '').toString(),
       text: (json['text'] ?? '').toString(),
-      noorDelta: (json['noor_delta'] as num?)?.toInt() ?? 0,
-      sinDelta: (json['sin_delta'] as num?)?.toInt() ?? 0,
-      isShirk: (json['is_shirk'] as bool?) ?? false,
-      allowTawbah: (json['allow_tawbah'] as bool?) ?? false,
-      outcomeText: (json['outcome_text'] ?? '').toString(),
+      noorDelta: (json['noorDelta'] as num?)?.toInt() ?? 0,
+      sinDelta: (json['sinDelta'] as num?)?.toInt() ?? 0,
+      outcomeText: (json['outcomeText'] ?? '').toString(),
+      isShirk: json['isShirk'] == true,
+      allowTawbah: json['allowTawbah'] == true,
     );
   }
 }
@@ -48,17 +45,23 @@ class JourneyLevel {
   });
 
   factory JourneyLevel.fromJson(Map<String, dynamic> json) {
-    final rawChoices = (json['choices'] as List<dynamic>?) ?? const [];
+    final rawChoices = json['choices'];
+    final List<JourneyChoice> parsedChoices = rawChoices is List
+        ? rawChoices
+            .whereType()
+            .map(
+              (item) => JourneyChoice.fromJson(Map<String, dynamic>.from(item)),
+            )
+            .toList()
+        : const <JourneyChoice>[];
+
     return JourneyLevel(
       id: (json['id'] ?? '').toString(),
-      stage: (json['stage'] ?? '').toString(),
+      stage: (json['stage'] ?? 'Childhood').toString(),
       title: (json['title'] ?? '').toString(),
       narrative: (json['narrative'] ?? '').toString(),
       reference: (json['reference'] ?? '').toString(),
-      choices: rawChoices
-          .whereType>()
-          .map(JourneyChoice.fromJson)
-          .toList(),
+      choices: parsedChoices,
     );
   }
 }
@@ -85,31 +88,40 @@ class StartingStats {
 
 class JourneyData {
   final String gameTitle;
-  final StartingStats startingStats;
   final String shirkWarningMessage;
+  final StartingStats startingStats;
   final List<JourneyLevel> levels;
 
   const JourneyData({
     required this.gameTitle,
-    required this.startingStats,
     required this.shirkWarningMessage,
+    required this.startingStats,
     required this.levels,
   });
 
   factory JourneyData.fromJson(Map<String, dynamic> json) {
-    final rawLevels = (json['levels'] as List<dynamic>?) ?? const [];
-    final shirkRule = (json['shirk_rule'] as Map<String, dynamic>?) ?? const {};
-    final startStats =
-        (json['starting_stats'] as Map<String, dynamic>?) ?? const {};
+    final rawLevels = json['levels'];
+    final List<JourneyLevel> parsedLevels = rawLevels is List
+        ? rawLevels
+            .whereType()
+            .map(
+              (item) => JourneyLevel.fromJson(Map<String, dynamic>.from(item)),
+            )
+            .toList()
+        : const <JourneyLevel>[];
+
+    final rawStats = json['startingStats'];
+    final StartingStats parsedStats = rawStats is Map
+        ? StartingStats.fromJson(Map<String, dynamic>.from(rawStats))
+        : const StartingStats(noor: 20, sin: 0, stage: 'Childhood');
 
     return JourneyData(
-      gameTitle: (json['game_title'] ?? 'Sirat: Path of the Soul').toString(),
-      startingStats: StartingStats.fromJson(startStats),
-      shirkWarningMessage: (shirkRule['message'] ?? '').toString(),
-      levels: rawLevels
-          .whereType>()
-          .map(JourneyLevel.fromJson)
-          .toList(),
+      gameTitle: (json['gameTitle'] ?? 'Sirat: Path of the Soul').toString(),
+      shirkWarningMessage: (json['shirkWarningMessage'] ??
+              'সতর্কবার্তা: শিরক থেকে দূরে থাকুন এবং তাওহিদে অটল থাকুন।')
+          .toString(),
+      startingStats: parsedStats,
+      levels: parsedLevels,
     );
   }
 }
