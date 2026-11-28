@@ -1,0 +1,86 @@
+{
+  "gameTitle": "Sirat: Path of the Soul",
+  "stages": [
+    {
+      "id": "stage_childhood_envy",
+      "stageName": "শৈশব (Childhood)",
+      "temptationTitle": "নফস ও শয়তানের ওয়াসওয়াসা: হিংসা",
+      "narrative": "সহপাঠীর নতুন বই ও প্রশংসা দেখে মনে হিংসা জাগল। শয়তান মনে করিয়ে দিচ্ছে তার ক্ষতি করার কথা।",
+      "reference": "সূরা আল-ফালাক (১১৩:৫) ও হিংসা সংক্রান্ত হাদিস যাচাই করুন",
+      "choices": [
+        {
+          "id": "c_envy_1",
+          "text": "হিংসা ত্যাগ করে দোয়া ও শুকরিয়া করা",
+          "noorDelta": 20,
+          "sinDelta": 0,
+          "isShirkWarning": false,
+          "requiresRepentance": false,
+          "outcome": "অন্তরের অন্ধকার হালকা হলো এবং ঈমানের নূর বাড়ল।"
+        },
+        {
+          "id": "c_envy_2",
+          "text": "হিংসার বশে ক্ষতি করার দিকে ঝুঁকে পড়া",
+          "noorDelta": -15,
+          "sinDelta": 25,
+          "isShirkWarning": false,
+          "requiresRepentance": true,
+          "outcome": "পাপের বোঝা বাড়ল। তবে তওবা ও সংশোধনের দরজা খোলা আছে।"
+        }
+      ]
+    },
+    {
+      "id": "stage_youth_zina_and_shirk",
+      "stageName": "যৌবন ও ঈমানের পরীক্ষা (Youth)",
+      "temptationTitle": "নফসের প্রলোভন ও শিরকের সতর্কতা",
+      "narrative": "জীবনের এই ধাপে নফসের প্রবল চাহিদা (যেমন জিনা বা হারাম সম্পর্ক) এবং ভ্রান্ত বিশ্বাসের প্রলোভন সামনে এসেছে।",
+      "reference": "সূরা আল-ইসরা (১৭:৩২) ও সূরা আন-নিসা (৪:৪৮) যাচাই করুন",
+      "choices": [
+        {
+          "id": "c_zina_1",
+          "text": "আল্লাহর ভয়ে সংযত থাকা ও তাওহিদে অটল থাকা",
+          "noorDelta": 30,
+          "sinDelta": -10,
+          "isShirkWarning": false,
+          "requiresRepentance": false,
+          "outcome": "বড় পরীক্ষা থেকে রক্ষা পেলেন; ঈমানের আলো আরও দৃঢ় হলো।"
+        },
+        {
+          "id": "c_zina_2",
+          "text": "নফসের প্রলোভনে জড়িয়ে পড়া",
+          "noorDelta": -25,
+          "sinDelta": 35,
+          "isShirkWarning": false,
+          "requiresRepentance": true,
+          "outcome": "গুরুতর পাপ হলেও আন্তরিক তওবা করলে ক্ষমার আশা রয়েছে।"
+        },
+        {
+          "id": "c_shirk_1",
+          "text": "আল্লাহর সাথে কাউকে শরিক করার ভ্রান্ত পথে যাওয়া",
+          "noorDelta": -50,
+          "sinDelta": 60,
+          "isShirkWarning": true,
+          "requiresRepentance": true,
+          "outcome": "সতর্কতা: শিরক অত্যন্ত মারাত্মক গুনাহ; তওবা না করে এই অবস্থায় মৃত্যু হলে চিরস্থায়ী জাহান্নামের আশঙ্কা রয়েছে। দ্রুত তাওহিদে ফিরে আসুন!"
+        }
+      ]
+    },
+    {
+      "id": "stage_jannah_path",
+      "stageName": "মৃত্যু ও জান্নাতের পথ",
+      "temptationTitle": "আমলনামা ও জান্নাতের দিকে যাত্রা",
+      "narrative": "জীবনের পথ শেষে আপনার অর্জিত নূর, তওবা ও নেক আমলের আলোয় চূড়ান্ত গন্তব্যের দিকে এগিয়ে যাচ্ছেন।",
+      "reference": "সূরা আল-হাদিদ (৫৭:১২) যাচাই করুন",
+      "choices": [
+        {
+          "id": "c_jannah_1",
+          "text": "তওবা ও নূরের আলোয় জান্নাতের পথে অগ্রসর হওয়া",
+          "noorDelta": 25,
+          "sinDelta": 0,
+          "isShirkWarning": false,
+          "requiresRepentance": false,
+          "outcome": "মাশাআল্লাহ! বাধা অতিক্রম করে জান্নাতের পথে পৌঁছানোর ধাপ সম্পন্ন হলো।"
+        }
+      ]
+    }
+  ]
+}
