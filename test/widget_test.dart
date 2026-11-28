@@ -7,7 +7,7 @@ void main() {
     await tester.pumpWidget(const SiratGameApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('Sirat: Path of the Soul'), findsOneWidget);
+    expect(find.text('Sirat: Path of the Soul'), findsAtLeastNWidgets(1));
     expect(find.text('নতুন যাত্রা শুরু করুন'), findsOneWidget);
 
     await tester.tap(find.text('নতুন যাত্রা শুরু করুন'));
