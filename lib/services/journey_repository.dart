@@ -6,7 +6,7 @@ class JourneyRepository {
   final AssetBundle _bundle;
   final String _assetPath;
 
-  const JourneyRepository({
+  JourneyRepository({
     AssetBundle? bundle,
     String assetPath = 'assets/data/journey_levels.json',
   })  : _bundle = bundle ?? rootBundle,
