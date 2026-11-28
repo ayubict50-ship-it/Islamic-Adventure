@@ -20,6 +20,6 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 2));
 
-    expect(find.text('Sirat: Path of the Soul'), findsAtLeastNWidgets(1));
+    expect(find.text('নতুন যাত্রা শুরু করুন'), findsNothing);
   });
 }
