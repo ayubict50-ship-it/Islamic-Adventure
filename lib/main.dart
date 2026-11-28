@@ -19,7 +19,7 @@ class _SiratGameAppState extends State<SiratGameApp> {
   @override
   void initState() {
     super.initState();
-    _controller.loadJourney();
+    _controller.loadJourney(restoreSaved: true);
   }
 
   @override
