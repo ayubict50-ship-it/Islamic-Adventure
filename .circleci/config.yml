@@ -1,0 +1,42 @@
+version: 2.1
+
+executors:
+  flutter-executor:
+    docker:
+      - image: cirrusci/flutter:3.24.3
+    working_directory: ~/project
+
+jobs:
+  build_and_test:
+    executor: flutter-executor
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - pub-cache-{{ checksum "pubspec.yaml" }}
+            - pub-cache-
+      - run:
+          name: Get Flutter dependencies
+          command: flutter pub get
+      - save_cache:
+          key: pub-cache-{{ checksum "pubspec.yaml" }}
+          paths:
+            - ~/.pub-cache
+      - run:
+          name: Analyze code
+          command: flutter analyze
+      - run:
+          name: Run unit and widget tests
+          command: flutter test
+      - run:
+          name: Build Android App Bundle
+          command: flutter build appbundle --release
+      - store_artifacts:
+          path: build/app/outputs/bundle/release/app-release.aab
+          destination: app-release.aab
+
+workflows:
+  version: 2
+  ci_workflow:
+    jobs:
+      - build_and_test
