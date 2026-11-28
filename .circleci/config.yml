@@ -27,16 +27,16 @@ jobs:
             source $BASH_ENV
             flutter test
       - run:
-          name: Build Android App Bundle (AAB)
+          name: Build Android APK
           command: |
             source $BASH_ENV
             if [ ! -f android/app/build.gradle ]; then
               flutter create --platforms=android .
             fi
-            flutter build appbundle --release
+            flutter build apk --release
       - store_artifacts:
-          path: build/app/outputs/bundle/release/app-release.aab
-          destination: app-release.aab
+          path: build/app/outputs/flutter-apk/app-release.apk
+          destination: app-release.apk
 
 workflows:
   version: 2
