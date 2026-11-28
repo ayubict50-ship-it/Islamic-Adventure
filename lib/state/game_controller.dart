@@ -10,7 +10,7 @@ class GameController extends ChangeNotifier {
   GameController({
     JourneyRepository? repository,
     SaveStorageService? storageService,
-  })  : _repository = repository ?? const JourneyRepository(),
+  })  : _repository = repository ?? JourneyRepository(),
         _storageService = storageService ?? SaveStorageService();
 
   bool _isLoading = false;
