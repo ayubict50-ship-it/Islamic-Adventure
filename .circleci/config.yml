@@ -1,36 +1,54 @@
 version: 2.1
 
 executors:
-  flutter-executor:
-    docker:
-      - image: cirrusci/flutter:3.24.3
+  linux-executor:
+    machine:
+      image: ubuntu-2204:current
     working_directory: ~/project
 
 jobs:
   build_and_test:
-    executor: flutter-executor
+    executor: linux-executor
+    environment:
+      FLUTTER_VERSION: "3.24.5"
     steps:
       - checkout
+      - run:
+          name: Install Flutter SDK
+          command: |
+            curl -L https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz -o flutter.tar.xz
+            tar -xf flutter.tar.xz -C $HOME
+            echo 'export PATH="$HOME/flutter/bin:$PATH"' >> $BASH_ENV
+            source $BASH_ENV
+            flutter --version
       - restore_cache:
           keys:
             - pub-cache-{{ checksum "pubspec.yaml" }}
             - pub-cache-
       - run:
           name: Get Flutter dependencies
-          command: flutter pub get
+          command: |
+            source $BASH_ENV
+            flutter pub get
       - save_cache:
           key: pub-cache-{{ checksum "pubspec.yaml" }}
           paths:
             - ~/.pub-cache
       - run:
           name: Analyze code
-          command: flutter analyze
+          command: |
+            source $BASH_ENV
+            flutter analyze
       - run:
           name: Run unit and widget tests
-          command: flutter test
+          command: |
+            source $BASH_ENV
+            flutter test
       - run:
           name: Build Android App Bundle
-          command: flutter build appbundle --release
+          command: |
+            source $BASH_ENV
+            flutter build appbundle --release
       - store_artifacts:
           path: build/app/outputs/bundle/release/app-release.aab
           destination: app-release.aab
