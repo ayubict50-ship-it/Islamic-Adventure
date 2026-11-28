@@ -2,9 +2,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:islamic_adventure/main.dart';
 
 void main() {
-  testWidgets('App renders without crashing', (WidgetTester tester) async {
-    await tester.pumpWidget(const IslamicAdventureApp());
+  testWidgets('Sirat game home screen and journey flow smoke test',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const SiratGameApp());
     await tester.pumpAndSettle();
+
     expect(find.text('Sirat: Path of the Soul'), findsOneWidget);
+    expect(find.text('নতুন যাত্রা শুরু করুন'), findsOneWidget);
+
+    await tester.tap(find.text('নতুন যাত্রা শুরু করুন'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('আপনার সিদ্ধান্ত বেছে নিন:'), findsOneWidget);
   });
 }
