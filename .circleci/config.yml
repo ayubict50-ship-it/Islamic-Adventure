@@ -30,6 +30,9 @@ jobs:
           name: Build Android App Bundle (AAB)
           command: |
             source $BASH_ENV
+            if [ ! -f android/app/build.gradle ]; then
+              flutter create --platforms=android .
+            fi
             flutter build appbundle --release
 
 workflows:
