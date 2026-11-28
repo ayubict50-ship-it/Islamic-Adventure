@@ -1,84 +1,84 @@
 {
-  "gameTitle": "Sirat: Path of the Soul",
-  "stages": [
+  "game_title": "Sirat: Path of the Soul",
+  "starting_stats": {
+    "noor": 20,
+    "sin": 0,
+    "stage": "Childhood"
+  },
+  "shirk_rule": {
+    "instant_warning": true,
+    "message": "শিরক এমন এক মারাত্মক গুনাহ যা আমল নষ্ট করে দেয়; জীবিত থাকাকালীন খাঁটি তওবার মাধ্যমে আল্লাহর কাছে ফিরে আসতে হবে।"
+  },
+  "levels": [
     {
-      "id": "stage_childhood_envy",
-      "stageName": "শৈশব (Childhood)",
-      "temptationTitle": "নফস ও শয়তানের ওয়াসওয়াসা: হিংসা",
-      "narrative": "সহপাঠীর নতুন বই ও প্রশংসা দেখে মনে হিংসা জাগল। শয়তান মনে করিয়ে দিচ্ছে তার ক্ষতি করার কথা।",
-      "reference": "সূরা আল-ফালাক (১১৩:৫) ও হিংসা সংক্রান্ত হাদিস যাচাই করুন",
+      "id": "childhood_1",
+      "stage": "Childhood",
+      "title": "প্রথম পাঠ: সত্য ও কৃতজ্ঞতা",
+      "narrative": "ছোটবেলায় খেলার ছলে একটি ভুল হয়ে গেছে। সত্য বললে বকা বা শাস্তির ভয় আছে, কিন্তু মিথ্যা বললে বাঁচা যায়। তুমি কী করবে?",
+      "reference": "সত্যবাদিতা মানুষকে কল্যাণের দিকে নিয়ে যায়। — সহিহ বুখারি ও মুসলিম",
       "choices": [
         {
-          "id": "c_envy_1",
-          "text": "হিংসা ত্যাগ করে দোয়া ও শুকরিয়া করা",
-          "noorDelta": 20,
-          "sinDelta": 0,
-          "isShirkWarning": false,
-          "requiresRepentance": false,
-          "outcome": "অন্তরের অন্ধকার হালকা হলো এবং ঈমানের নূর বাড়ল।"
+          "id": "truth_choice",
+          "text": "সত্য কথা বলব এবং ক্ষমা চাইব",
+          "noor_delta": 15,
+          "sin_delta": 0,
+          "is_shirk": false,
+          "allow_tawbah": false,
+          "outcome_text": "তুমি সত্য বলেছ। মনে প্রশান্তি ও নূর বৃদ্ধি পেয়েছে।"
         },
         {
-          "id": "c_envy_2",
-          "text": "হিংসার বশে ক্ষতি করার দিকে ঝুঁকে পড়া",
-          "noorDelta": -15,
-          "sinDelta": 25,
-          "isShirkWarning": false,
-          "requiresRepentance": true,
-          "outcome": "পাপের বোঝা বাড়ল। তবে তওবা ও সংশোধনের দরজা খোলা আছে।"
+          "id": "lie_choice",
+          "text": "বাঁচার জন্য মিথ্যা কথা বলব",
+          "noor_delta": -5,
+          "sin_delta": 10,
+          "is_shirk": false,
+          "allow_tawbah": true,
+          "outcome_text": "মিথ্যা বলার ফলে মনে অস্থিরতা ও পাপের বোঝা যুক্ত হয়েছে। চাইলে এখনই তওবা করতে পারো।"
         }
       ]
     },
     {
-      "id": "stage_youth_zina_and_shirk",
-      "stageName": "যৌবন ও ঈমানের পরীক্ষা (Youth)",
-      "temptationTitle": "নফসের প্রলোভন ও শিরকের সতর্কতা",
-      "narrative": "জীবনের এই ধাপে নফসের প্রবল চাহিদা (যেমন জিনা বা হারাম সম্পর্ক) এবং ভ্রান্ত বিশ্বাসের প্রলোভন সামনে এসেছে।",
-      "reference": "সূরা আল-ইসরা (১৭:৩২) ও সূরা আন-নিসা (৪:৪৮) যাচাই করুন",
+      "id": "youth_1",
+      "stage": "Youth",
+      "title": "যৌবনের পরীক্ষা: আমানত ও প্রলোভন",
+      "narrative": "যৌবনে একটি বড় দায়িত্ব ও অর্থের লোভ সামনে এসেছে। সৎ পথে থাকলে লাভ কম, কিন্তু অনৈতিক পথে দ্রুত লাভ সম্ভব।",
+      "reference": "নিশ্চয়ই আল্লাহ আমানত তার হকদারের কাছে ফিরিয়ে দেওয়ার নির্দেশ দেন। — সূরা আন-নিসা (৪:৫৮)",
       "choices": [
         {
-          "id": "c_zina_1",
-          "text": "আল্লাহর ভয়ে সংযত থাকা ও তাওহিদে অটল থাকা",
-          "noorDelta": 30,
-          "sinDelta": -10,
-          "isShirkWarning": false,
-          "requiresRepentance": false,
-          "outcome": "বড় পরীক্ষা থেকে রক্ষা পেলেন; ঈমানের আলো আরও দৃঢ় হলো।"
+          "id": "honest_path",
+          "text": "হালাল ও সৎ পথে অটল থাকব",
+          "noor_delta": 20,
+          "sin_delta": 0,
+          "is_shirk": false,
+          "allow_tawbah": false,
+          "outcome_text": "প্রলোভন সামলে সৎ থাকায় তোমার নূর আরও উজ্জ্বল হয়েছে।"
         },
         {
-          "id": "c_zina_2",
-          "text": "নফসের প্রলোভনে জড়িয়ে পড়া",
-          "noorDelta": -25,
-          "sinDelta": 35,
-          "isShirkWarning": false,
-          "requiresRepentance": true,
-          "outcome": "গুরুতর পাপ হলেও আন্তরিক তওবা করলে ক্ষমার আশা রয়েছে।"
-        },
-        {
-          "id": "c_shirk_1",
-          "text": "আল্লাহর সাথে কাউকে শরিক করার ভ্রান্ত পথে যাওয়া",
-          "noorDelta": -50,
-          "sinDelta": 60,
-          "isShirkWarning": true,
-          "requiresRepentance": true,
-          "outcome": "সতর্কতা: শিরক অত্যন্ত মারাত্মক গুনাহ; তওবা না করে এই অবস্থায় মৃত্যু হলে চিরস্থায়ী জাহান্নামের আশঙ্কা রয়েছে। দ্রুত তাওহিদে ফিরে আসুন!"
+          "id": "shirk_temptation",
+          "text": "ভাগ্য ফেরাতে তাবিজ-কবজ বা শিরকীয় আশ্রয় নেব",
+          "noor_delta": -30,
+          "sin_delta": 50,
+          "is_shirk": true,
+          "allow_tawbah": true,
+          "outcome_text": "সতর্কতা! এটি শিরকীয় পথ। দ্রুত খাঁটি তওবা করে তাওহিদে ফিরে আসো।"
         }
       ]
     },
     {
-      "id": "stage_jannah_path",
-      "stageName": "মৃত্যু ও জান্নাতের পথ",
-      "temptationTitle": "আমলনামা ও জান্নাতের দিকে যাত্রা",
-      "narrative": "জীবনের পথ শেষে আপনার অর্জিত নূর, তওবা ও নেক আমলের আলোয় চূড়ান্ত গন্তব্যের দিকে এগিয়ে যাচ্ছেন।",
-      "reference": "সূরা আল-হাদিদ (৫৭:১২) যাচাই করুন",
+      "id": "afterlife_1",
+      "stage": "Afterlife",
+      "title": "হিসাবের সম্মুখীন",
+      "narrative": "পার্থিব জীবনের যাত্রা শেষ হয়েছে। এখন তোমার অর্জিত নূর, পাপ ও তওবার ফলাফল সামনে উপস্থিত।",
+      "reference": "যে ব্যক্তি অনু পরিমাণ সৎকর্ম করবে সে তা দেখবে এবং যে অনু পরিমাণ অসৎকর্ম করবে সেও তা দেখবে। — সূরা আয-যিলযালাহ (৯৯:৭-৮)",
       "choices": [
         {
-          "id": "c_jannah_1",
-          "text": "তওবা ও নূরের আলোয় জান্নাতের পথে অগ্রসর হওয়া",
-          "noorDelta": 25,
-          "sinDelta": 0,
-          "isShirkWarning": false,
-          "requiresRepentance": false,
-          "outcome": "মাশাআল্লাহ! বাধা অতিক্রম করে জান্নাতের পথে পৌঁছানোর ধাপ সম্পন্ন হলো।"
+          "id": "reflect_journey",
+          "text": "নিজের আমল ও নূরের হিসাব পর্যালোচনা করব",
+          "noor_delta": 10,
+          "sin_delta": 0,
+          "is_shirk": false,
+          "allow_tawbah": false,
+          "outcome_text": "তোমার জীবনের যাত্রার সারসংক্ষেপ প্রস্তুত হয়েছে।"
         }
       ]
     }
