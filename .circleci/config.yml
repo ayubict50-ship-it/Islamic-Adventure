@@ -34,6 +34,9 @@ jobs:
               flutter create --platforms=android .
             fi
             flutter build appbundle --release
+      - store_artifacts:
+          path: build/app/outputs/bundle/release/app-release.aab
+          destination: app-release.aab
 
 workflows:
   version: 2
