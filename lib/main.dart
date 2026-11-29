@@ -401,11 +401,9 @@ class _VillageSiratGamePageState extends State<VillageSiratGamePage> {
                                   color: item.isNoorToken
                                       ? const Color(0xFF14B8A6)
                                       : item.kind.color,
-                                  shape: item.isNoorToken
-                                      ? BoxShape.circle
-                                      : BoxShape.roundedRectangle,
+                                  shape: BoxShape.rectangle,
                                   borderRadius: item.isNoorToken
-                                      ? null
+                                      ? BorderRadius.circular(999)
                                       : BorderRadius.circular(12),
                                   boxShadow: [
                                     BoxShadow(
@@ -606,7 +604,7 @@ class _VillageSiratGamePageState extends State<VillageSiratGamePage> {
                       onPointerDown: (_) => setState(() => moveLeft = true),
                       onPointerUp: (_) => setState(() => moveLeft = false),
                       onPointerCancel: (_) => setState(() => moveLeft = false),
-                      child: _ControlButton(
+                      child: const _ControlButton(
                         icon: Icons.arrow_back,
                         label: 'বামে',
                       ),
@@ -616,7 +614,7 @@ class _VillageSiratGamePageState extends State<VillageSiratGamePage> {
                       onPointerDown: (_) => setState(() => moveRight = true),
                       onPointerUp: (_) => setState(() => moveRight = false),
                       onPointerCancel: (_) => setState(() => moveRight = false),
-                      child: _ControlButton(
+                      child: const _ControlButton(
                         icon: Icons.arrow_forward,
                         label: 'ডানে',
                       ),
@@ -713,7 +711,8 @@ class _VillagePathPainter extends CustomPainter {
     for (int i = 0; i < 6; i++) {
       final double t = ((i / 6.0) + scroll) % 1.0;
       final double y1 = horizonY + t * (bottomY - horizonY);
-      final double y2 = horizonY + ((t + 0.07).clamp(0.0, 1.0)) * (bottomY - horizonY);
+      final double y2 =
+          horizonY + ((t + 0.07).clamp(0.0, 1.0)) * (bottomY - horizonY);
       final double x1 = size.width * 0.5;
       final double x2 = size.width * 0.5;
       canvas.drawLine(Offset(x1, y1), Offset(x2, y2), dashPaint);
